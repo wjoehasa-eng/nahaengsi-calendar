@@ -494,6 +494,13 @@
     .ico{width:6.5mm;height:6.5mm;font-size:10pt}
     .ev{font-size:8.6pt;padding:1.4mm 1.6mm;border-radius:1.6mm}
     .stamp{display:none}
+    .card.done .stamp{
+      display:grid;inset:auto 2.5mm 2.5mm auto;background:none;opacity:1;transform:none;
+    }
+    .card.done .stamp b{
+      font-size:8pt;border-width:.5mm;padding:.5mm 1.8mm;border-radius:1.5mm;box-shadow:none;
+    }
+    .card.muted::after{display:none}
     .span-row{margin:1.5mm 0}
     .span-bar{box-shadow:none;font-size:9pt;padding:1.6mm 4mm}
     .span-bar::after{display:none}
