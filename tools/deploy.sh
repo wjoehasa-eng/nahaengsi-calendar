@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Push this folder to GitHub and turn on GitHub Pages (main / root).
+# Push this folder to GitHub and publish it with GitHub Pages.
+# Pages serves the `gh-pages` branch (root); `main` keeps the source history.
 # Run from anywhere:  bash tools/deploy.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -34,17 +35,9 @@ if git fetch --quiet origin main 2>/dev/null; then
 fi
 git push -u origin main
 
-# Pages: create if missing, otherwise update the source.
-if ! gh api "repos/${REPO}/pages" >/dev/null 2>&1; then
-  gh api -X POST "repos/${REPO}/pages" --input - >/dev/null <<'JSON'
-{"source":{"branch":"main","path":"/"}}
-JSON
-else
-  gh api -X PUT "repos/${REPO}/pages" --input - >/dev/null <<'JSON'
-{"source":{"branch":"main","path":"/"}}
-JSON
-fi
+# GitHub Pages publishes this branch. (Enabling Pages itself is a one-time
+# repository-settings action; once on, every push here rebuilds the site.)
+git push origin main:gh-pages --force
 
-echo "Pages source set. Latest build:"
-gh api "repos/${REPO}/pages/builds/latest" --jq '.status + " " + (.url // "")' 2>/dev/null || true
-echo "Live: https://wjoehasa-eng.github.io/nahaengsi-calendar/"
+echo "Pushed. Pages source: gh-pages /"
+gh api "repos/${REPO}/pages" --jq '"status: " + .status + " · " + .html_url' 2>/dev/null || true

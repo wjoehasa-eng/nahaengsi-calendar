@@ -28,4 +28,4 @@
 
 ## 배포
 
-GitHub Pages(`main` 브랜치 `/`)로 바로 서비스됩니다. 별도 빌드 과정은 없습니다.
+GitHub Pages가 **`gh-pages` 브랜치 `/`** 를 그대로 서비스합니다. `main`이 원본이고, `tools/deploy.sh`가 `main`을 `gh-pages`로 밀어 올립니다. 별도 빌드 과정은 없습니다.
