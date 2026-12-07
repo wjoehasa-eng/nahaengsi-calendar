@@ -605,6 +605,15 @@
 (function () {
   'use strict';
 
+  // 화면이 조용히 깨졌을 때 원인을 남겨 두는 진단용 기록 (사용자 화면에는 보이지 않음)
+  window.__nhErrors = window.__nhErrors || [];
+  window.addEventListener('error', function (e) {
+    window.__nhErrors.push(String((e && e.message) || 'resource load error'));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    window.__nhErrors.push('rejection: ' + String(e && e.reason));
+  });
+
   var KEY = 'nahaengsi.party.v1';
   var STAMP_TEXT = 'CLEAR!';
 
