@@ -269,7 +269,7 @@
   /* clear stamp */
   .stamp{
     position:absolute;inset:0;display:grid;place-items:center;
-    background:rgba(255,246,250,.66);
+    background:rgba(255,248,251,.52);
     opacity:0;transform:scale(1.12) rotate(-6deg);
     transition:opacity .18s ease,transform .18s ease;
     pointer-events:none;
@@ -280,7 +280,7 @@
     border:clamp(2px,.22vw,3px) solid #E0315A;
     border-radius:clamp(8px,.8vw,12px);
     padding:clamp(1px,.25vw,4px) clamp(6px,.7vw,11px);
-    font-size:clamp(10px,1.2vw,18px);
+    font-size:clamp(11px,1.3vw,19px);
     transform:rotate(-10deg);
     box-shadow:0 3px 10px -4px rgba(224,49,90,.5);
   }
@@ -1166,6 +1166,7 @@
 
   var fileInput = $('fileInput');
 
+  $('btnBackup').addEventListener('click', downloadJSON);
   $('btnImport').addEventListener('click', function () { fileInput.click(); });
 
   fileInput.addEventListener('change', function () {
